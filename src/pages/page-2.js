@@ -1,4 +1,5 @@
 import React from 'react'
+import SiteHead from '../components/SiteHead'
 import { Link } from 'gatsby'
 
 const SecondPage = () => (
@@ -10,3 +11,5 @@ const SecondPage = () => (
 )
 
 export default SecondPage
+
+export const Head = () => <SiteHead title="Page 2 | Becoming a Web Developer" />

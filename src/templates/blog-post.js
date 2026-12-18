@@ -2,6 +2,8 @@ import React from 'react';
 import { graphql } from 'gatsby';
 import SiteHead from '../components/SiteHead';
 
+import '../styles/blog-listing.css';
+
 export default function Template({
   data,
 }) {

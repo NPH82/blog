@@ -1,4 +1,5 @@
 import React from 'react'
+import SiteHead from '../components/SiteHead'
 
 const NotFoundPage = () => (
   <div>
@@ -8,3 +9,5 @@ const NotFoundPage = () => (
 )
 
 export default NotFoundPage
+
+export const Head = () => <SiteHead title="Not found | Becoming a Web Developer" />

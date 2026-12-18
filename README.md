@@ -5,7 +5,7 @@ I decide to start my own blog page.
 [click here](https://compassionate-chandrasekhar-741022.netlify.com/ "Nic's Blog Page")
 
 # Running locally
-Requires Node.js 18 or newer.
+Requires Node.js 22.12 or newer (below 26).
 
 ```
 npm install
