@@ -1,6 +1,6 @@
 import React from 'react';
-import Link from 'gatsby-link';
-import Helmet from 'react-helmet';
+import { Link, graphql } from 'gatsby';
+import SiteHead from '../components/SiteHead';
 
 import '../styles/blog-listing.css';
 
@@ -28,8 +28,7 @@ export default function Index({ data }) {
 
 export const pageQuery = graphql`
   query IndexQuery {
-    allMarkdownRemark(sort: { order: DESC, fields:
-      [frontmatter___date] }) {
+    allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {
         edges {
           node {
             excerpt(pruneLength: 250)
@@ -44,3 +43,5 @@ export const pageQuery = graphql`
       }
     }
   `;
+
+export const Head = () => <SiteHead />;

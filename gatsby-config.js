@@ -3,7 +3,6 @@ module.exports = {
     title: "Nic's Blog",
   },
   plugins: [
-    'gatsby-plugin-react-helmet',
     'gatsby-plugin-catch-links',
     {
       resolve: `gatsby-source-filesystem`,
