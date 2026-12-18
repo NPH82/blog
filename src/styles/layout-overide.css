@@ -14,3 +14,25 @@ body {
 p, div {
   font-size: 16px;
 }
+
+/* Desktop layout: posts on the left, sidebar on the right. */
+.layout-main {
+  flex: 2.5;
+  padding-right: 30px;
+}
+
+.layout-sidebar {
+  flex: 1;
+}
+
+/* Mobile layout (848px and narrower): posts only, no sidebar. */
+@media (max-width: 848px) {
+  .layout-main {
+    flex: 1;
+    padding-right: 0;
+  }
+
+  .layout-sidebar {
+    display: none;
+  }
+}
