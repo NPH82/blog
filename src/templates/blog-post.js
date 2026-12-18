@@ -1,5 +1,8 @@
 import React from 'react';
-import Helmet from 'react-helmet';
+import { graphql } from 'gatsby';
+import SiteHead from '../components/SiteHead';
+
+import '../styles/blog-listing.css';
 
 export default function Template({
   data,
@@ -8,7 +11,6 @@ export default function Template({
   const { frontmatter, html } = markdownRemark;
   return (
     <div className="blog-post-container">
-      <Helmet title={`Becoming a Web Developer - ${frontmatter.title}`} />
         <div className="blog-post">
           <h1>{frontmatter.title}</h1>
           <h2>{frontmatter.date}</h2>
@@ -22,8 +24,8 @@ export default function Template({
 }
 
 export const pageQuery = graphql`
-  query BlogPostByPath($path: String!) {
-    markdownRemark(frontmatter: { path: { eq: $path } }) {
+  query BlogPostByPath($postPath: String!) {
+    markdownRemark(frontmatter: { path: { eq: $postPath } }) {
       html
       frontmatter {
         date(formatString: "MMMM DD, YYYY")
@@ -33,4 +35,7 @@ export const pageQuery = graphql`
     }
   }
 `
-;
+
+export const Head = ({ data }) => (
+  <SiteHead title={`Becoming a Web Developer - ${data.markdownRemark.frontmatter.title}`} />
+);

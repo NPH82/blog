@@ -8,15 +8,15 @@
 
  const path = require('path');
 
- exports.createPages = ({ boundActionCreators, graphql }) => {
-   const { createPage } = boundActionCreators;
+ exports.createPages = ({ actions, graphql }) => {
+   const { createPage } = actions;
 
    const blogPostTemplate = path.resolve(`src/templates/blog-post.js`);
 
    return graphql(`
    {
      allMarkdownRemark(
-       sort: { order: DESC, fields: [frontmatter___date] }
+       sort: { frontmatter: { date: DESC } }
        limit: 1000
      ) {
        edges {
@@ -42,7 +42,7 @@
           createPage({
             path: node.frontmatter.path,
             component: blogPostTemplate,
-            context: {}
+            context: { postPath: node.frontmatter.path }
           });
         });
       });
